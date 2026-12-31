@@ -13,7 +13,7 @@
 body{min-height:100vh;display:flex;flex-direction:column;gap:18px;overflow-x:hidden;background:linear-gradient(#000055,#000 85%) var(--hitam);color:var(--teks);font:400 15px/1.6 Figtree,system-ui,sans-serif;text-align:center}
 h1,h2{font-family:Unbounded,system-ui,sans-serif}
 h1{background:#000;font:400 1.8rem/1 Figtree,system-ui,sans-serif;padding:16px;margin-bottom:-12px}
-.utama{position:relative;width:calc(100% - 24px);max-width:720px;margin:0 auto;aspect-ratio:2/1;border-radius:18px;overflow:hidden}
+.utama{position:relative;width:calc(100% - 24px);max-width:720px;margin:0 auto;aspect-ratio:2/1;border-radius:18px;overflow:hidden;--c:#ff4668;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent),0 8px 30px color-mix(in srgb,var(--c) 40%,transparent);transition:box-shadow .6s}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s;background:var(--g) center/cover}
 .slide.on{opacity:1}
 .titik{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
@@ -74,6 +74,8 @@ tampil();
 let s=0;
 setInterval(()=>{
   s=(s+1)%3;
+  /* warna cahaya untuk banner 1, 2, 3 */
+  document.querySelector('.utama').style.setProperty('--c',['#ff4668','#8a6cff','#35b8e0'][s]);
   document.querySelectorAll('.slide').forEach((e,i)=>e.classList.toggle('on',i===s));
   document.querySelectorAll('.titik i').forEach((e,i)=>e.classList.toggle('on',i===s));
 },4000);
