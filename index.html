@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" href="ikon.png">
 <link rel="apple-touch-icon" href="ikon.png">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{color-scheme:dark;--hitam:#000;--navy:#0a1a3f;--teks:#eef2ff;--redup:#a9b6d8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -30,9 +31,27 @@ h1{background:#000;font:400 1.8rem/1 Figtree,system-ui,sans-serif;padding:16px;m
 button{position:absolute;top:62%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid #3a5aa8;background:var(--navy);color:var(--teks);font-size:26px;line-height:1;cursor:pointer}
 button:focus-visible{outline:3px solid #7ea2ff}
 @media (prefers-reduced-motion:reduce){.kartu{transition:none}}
+.sosmed{position:absolute;top:24px;right:10px;z-index:20}
+.sosmed summary,.sosmed a{display:grid;place-items:center;width:44px;height:44px;color:#fff;font-size:20px;cursor:pointer;text-decoration:none}
+.sosmed summary{list-style:none;border-radius:10px}
+.sosmed summary::-webkit-details-marker{display:none}
+.sosmed nav{position:absolute;top:50px;right:0;background:#000;border:2px solid #cdd7f5;border-radius:10px;padding:4px 6px}
+.sosmed a{height:56px}
+.sosmed a+a{border-top:1px solid #fff4}
 </style>
 </head>
 <body>
+<details class="sosmed">
+  <summary aria-label="Menu sosial media"><i class="fa-solid fa-bars"></i></summary>
+  <!-- Ganti tanda # dengan link asli -->
+  <nav>
+    <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+    <a href="#" aria-label="Reddit"><i class="fa-brands fa-reddit-alien"></i></a>
+    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="halaman.html#support" aria-label="Support CS"><i class="fa-solid fa-headset"></i></a>
+  </nav>
+</details>
 <h1><img src="logo.png" alt="Naracore, Narase Works" style="display:block;height:56px;max-width:100%;object-fit:contain;margin:auto"></h1>
 <div class="utama" aria-hidden="true">
   <!-- Banner hiasan: ganti gradasi dengan url('banner1.jpg') -->
@@ -43,7 +62,8 @@ button:focus-visible{outline:3px solid #7ea2ff}
   <article class="kartu"><div class="banner"></div><h2>Update Game</h2><p>Kabar versi terbaru dan jadwal rilis.</p></article>
   <article class="kartu"><div class="banner"></div><h2>List Game</h2><p>Semua game buatan Naracore.</p></article>
   <article class="kartu"><div class="banner"></div><h2>Guide Game</h2><p>Panduan dan tips bermain.</p></article>
-  <article class="kartu"><div class="banner"></div><h2>Social Media</h2><p>Ikuti kami di media sosial.</p></article>
+  <article class="kartu"><div class="banner"></div><h2>News &amp; Devlog</h2><p>Berita dan cerita di balik pengembangan.</p></article>
+  <article class="kartu"><div class="banner"></div><h2>Characters &amp; Lore</h2><p>Kenali karakter dan dunianya.</p></article>
   <article class="kartu"><div class="banner"></div><h2>Community</h2><p>Ngobrol bareng pemain lain.</p></article>
   <button style="left:8px" aria-label="Sebelumnya">‹</button>
   <button style="right:8px" aria-label="Berikutnya">›</button>
@@ -64,11 +84,13 @@ function geser(arah){aktif=(aktif+arah+n)%n;tampil()}
 const [kiri,kanan]=panggung.querySelectorAll('button');
 kiri.onclick=()=>geser(-1);
 kanan.onclick=()=>geser(1);
-kartu.forEach((k,i)=>k.onclick=()=>{if(i!==aktif){aktif=i;tampil()}else location.href='halaman.html#'+['update','list','guide','social','community'][i]});
+kartu.forEach((k,i)=>k.onclick=()=>{if(i!==aktif){aktif=i;tampil()}else location.href='halaman.html#'+['update','list','guide','news','characters','community'][i]});
 panggung.addEventListener('touchstart',e=>awal=e.touches[0].clientX,{passive:true});
 panggung.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-awal;if(Math.abs(d)>40)geser(d<0?1:-1)});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')geser(-1);if(e.key==='ArrowRight')geser(1)});
 tampil();
+const menu=document.querySelector('.sosmed');
+addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
 let s=0;
 const slide=document.querySelectorAll('.slide');
 if(slide.length>1){
