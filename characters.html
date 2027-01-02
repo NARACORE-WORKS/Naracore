@@ -46,7 +46,7 @@ select{display:none}
 .pilih .opsi{position:absolute;left:0;right:0;top:100%;z-index:15;background:#252b5c;border:1px solid #fff3;border-radius:10px;overflow:hidden}
 .pilih button{background:none;border:0;border-left:4px solid transparent;text-align:left}
 .pilih button.on{background:#323c78;border-left-color:#009688}
-.pilih .r{width:64px;height:32px;object-fit:contain}
+.pilih .r{flex:none;width:64px;height:32px;object-fit:contain}
 .pilih .c{width:32px;height:32px;object-fit:contain;filter:brightness(1.4)}
 .pilih .b{width:24px;height:24px;image-rendering:pixelated}
 .skor img{width:11px;height:11px;margin-right:2px;vertical-align:-1px}
@@ -81,21 +81,21 @@ select{display:none}
 <script>
 /* Tambah karakter: salin satu baris, lalu ganti isinya. rarity contoh: 'SSR' */
 const karakter=[
-  {nama:'Clara',foto:'char-clara.jpg',rarity:'',kelas:'Mage',pop:'5.0',baru:true},
-  {nama:'Florea',foto:'char-florea.jpg',rarity:'',kelas:'Warrior',pop:'5.0',baru:true},
-  {nama:'Aurora',foto:'char-aurora.jpg',rarity:'',kelas:'Mage',pop:'5.0'},
-  {nama:'Charlotte',foto:'char-charlotte.jpg',rarity:'',kelas:'Mage',pop:'5.0'}
+  {nama:'Clara',foto:'char-clara.jpg',rarity:'SSR+',kelas:'Mage',pop:'5.0',baru:true},
+  {nama:'Florea',foto:'char-florea.jpg',rarity:'SSR+',kelas:'Warrior',pop:'5.0',baru:true},
+  {nama:'Aurora',foto:'char-aurora.jpg',rarity:'SSR',kelas:'Mage',pop:'5.0'},
+  {nama:'Charlotte',foto:'char-charlotte.jpg',rarity:'SR+',kelas:'Mage',pop:'5.0'}
 ];
 const $=id=>document.getElementById(id);
 function tampil(){
   const q=$('cari').value.trim().toLowerCase();
   const hasil=karakter.filter(k=>(!$('rarity').value||k.rarity===$('rarity').value)&&(!$('kelas').value||k.kelas===$('kelas').value)&&(!$('pop').value||k.pop===$('pop').value)&&k.nama.toLowerCase().includes(q));
-  $('daftar').innerHTML=hasil.map(k=>`<div><div class="foto"><img src="${k.foto}" alt="${k.nama}"><span class="kelas" title="${k.kelas}"><img src="class-${k.kelas.toLowerCase()}.png" alt="${k.kelas}"></span><span class="skor"><span><img src="bintang.png" alt="">${k.pop}</span></span></div>${k.nama}${k.baru?'<br><span class="baru">NEW</span>':''}</div>`).join('')||'<p class="kosong">No characters found.</p>';
+  $('daftar').innerHTML=hasil.map(k=>`<div><div class="foto"><img src="${k.foto}" alt="${k.nama}"><span class="kelas" title="${k.kelas}"><img src="class-${k.kelas.toLowerCase()}.png" alt="${k.kelas}"></span><span class="skor">${k.pop}</span></div>${k.nama}${k.baru?'<br><span class="baru">NEW</span>':''}</div>`).join('')||'<p class="kosong">No characters found.</p>';
 }
 ['rarity','kelas','pop','cari'].forEach(id=>$(id).addEventListener('input',tampil));
 function ikonOpsi(id,v){
   if(!v)return '';
-  if(id==='rarity')return `<img class="r" src="rarity-${v.toLowerCase().replace('+','p')}.png" alt="">`;
+  if(id==='rarity'){const p=(192-{N:62,R:54,'R+':66,SR:79,'SR+':79,SSR:113,'SSR+':138}[v])/6;return `<img class="r" style="margin:0 ${p-18}px 0 ${-p}px" src="rarity-${v.toLowerCase().replace('+','p')}.png" alt="">`;}
   if(id==='kelas')return `<img class="c" src="class-${v.toLowerCase()}.png" alt="">`;
   return '<img class="b" src="bintang.png" alt="">';
 }
