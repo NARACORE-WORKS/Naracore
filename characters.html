@@ -35,6 +35,7 @@ input{margin-top:14px;background:#323c78}
 .kosong{grid-column:1/-1}
 footer{border-top:1px solid #fff4;margin-top:32px;padding:18px 0;text-align:center}
 footer a{display:inline-block;margin-top:10px;padding:10px 20px;border-radius:10px;background:#5865f2;color:#fff;text-decoration:none;font-weight:700}
+.foto .kelas img{width:80%;height:80%;object-fit:contain;border-radius:0}
 </style>
 </head>
 <body>
@@ -71,12 +72,11 @@ const karakter=[
   {nama:'Aurora',foto:'char-aurora.jpg',rarity:'',kelas:'Mage',pop:'5.0'},
   {nama:'Charlotte',foto:'char-charlotte.jpg',rarity:'',kelas:'Mage',pop:'5.0'}
 ];
-const ikon={Warrior:'fa-shield-halved',Mage:'fa-hat-wizard',Marksman:'fa-crosshairs'};
 const $=id=>document.getElementById(id);
 function tampil(){
   const q=$('cari').value.trim().toLowerCase();
   const hasil=karakter.filter(k=>(!$('rarity').value||k.rarity===$('rarity').value)&&(!$('kelas').value||k.kelas===$('kelas').value)&&(!$('pop').value||k.pop===$('pop').value)&&k.nama.toLowerCase().includes(q));
-  $('daftar').innerHTML=hasil.map(k=>`<div><div class="foto"><img src="${k.foto}" alt="${k.nama}"><span class="kelas" title="${k.kelas}"><i class="fa-solid ${ikon[k.kelas]}"></i></span><span class="skor">${k.pop}</span></div>${k.nama}${k.baru?'<br><span class="baru">NEW</span>':''}</div>`).join('')||'<p class="kosong">No characters found.</p>';
+  $('daftar').innerHTML=hasil.map(k=>`<div><div class="foto"><img src="${k.foto}" alt="${k.nama}"><span class="kelas" title="${k.kelas}"><img src="class-${k.kelas.toLowerCase()}.png" alt="${k.kelas}"></span><span class="skor">${k.pop}</span></div>${k.nama}${k.baru?'<br><span class="baru">NEW</span>':''}</div>`).join('')||'<p class="kosong">No characters found.</p>';
 }
 ['rarity','kelas','pop','cari'].forEach(id=>$(id).addEventListener('input',tampil));
 const menu=document.querySelector('.sosmed');
