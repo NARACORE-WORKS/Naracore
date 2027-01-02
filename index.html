@@ -63,7 +63,7 @@ button:focus-visible{outline:3px solid #7ea2ff}
   <article class="kartu"><div class="banner"></div><h2>List Game</h2><p>Semua game buatan Naracore.</p></article>
   <article class="kartu"><div class="banner"></div><h2>Guide Game</h2><p>Panduan dan tips bermain.</p></article>
   <article class="kartu"><div class="banner"></div><h2>News &amp; Devlog</h2><p>Berita dan cerita di balik pengembangan.</p></article>
-  <article class="kartu"><div class="banner" style="--g:url('characters.jpg')"></div><h2>Characters &amp; Lore</h2><p>Character bios and lore verse archives</p></article>
+  <article class="kartu"><div class="banner" style="--g:url('characters.jpg')"></div><h2>Characters</h2><p>Meet the heroes of Naracore.</p></article>
   <article class="kartu"><div class="banner"></div><h2>Community</h2><p>Ngobrol bareng pemain lain.</p></article>
   <button style="left:8px" aria-label="Sebelumnya">‹</button>
   <button style="right:8px" aria-label="Berikutnya">›</button>
@@ -84,7 +84,7 @@ function geser(arah){aktif=(aktif+arah+n)%n;tampil()}
 const [kiri,kanan]=panggung.querySelectorAll('button');
 kiri.onclick=()=>geser(-1);
 kanan.onclick=()=>geser(1);
-kartu.forEach((k,i)=>k.onclick=()=>{if(i!==aktif){aktif=i;tampil()}else location.href='halaman.html#'+['update','list','guide','news','characters','community'][i]});
+kartu.forEach((k,i)=>k.onclick=()=>{if(i!==aktif){aktif=i;tampil()}else if(i===4)location.href='characters.html';else location.href='halaman.html#'+['update','list','guide','news','characters','community'][i]});
 panggung.addEventListener('touchstart',e=>awal=e.touches[0].clientX,{passive:true});
 panggung.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-awal;if(Math.abs(d)>40)geser(d<0?1:-1)});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')geser(-1);if(e.key==='ArrowRight')geser(1)});
